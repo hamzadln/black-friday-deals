@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MARKDOWN — Black Friday 2026 deals, checked and scored</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <div>
+    <h1 class="wordmark">MARKDOWN<span class="dot">.</span></h1>
+    <p class="tagline">Black Friday and Cyber Monday 2026, checked by an agent and scored on what the price really is.</p>
+  </div>
+  <div class="season" id="season"></div>
+</header>
+
+<div class="legend" id="legend"></div>
+
+<nav class="controls" id="controls" aria-label="Search and filter the deals">
+  <div class="field">
+    <label for="q">Search</label>
+    <input type="search" id="q" placeholder="product or store" autocomplete="off">
+  </div>
+  <div class="field">
+    <label for="category">Category</label>
+    <select id="category"><option value="">every category</option></select>
+  </div>
+  <div class="field">
+    <label for="store">Store</label>
+    <select id="store"><option value="">every store</option></select>
+  </div>
+  <div class="field">
+    <label for="cut">Discount</label>
+    <input type="range" id="cut" min="0" max="80" step="5" value="0">
+    <span class="count" id="cut-label">any</span>
+  </div>
+  <div class="field">
+    <label for="sort">Sort</label>
+    <select id="sort">
+      <option value="score">best score</option>
+      <option value="cut">biggest discount</option>
+      <option value="price">lowest price</option>
+      <option value="checked">last checked</option>
+    </select>
+  </div>
+  <p class="count" id="count"></p>
+</nav>
+
+<main class="sheet" id="sheet"></main>
+
+<div class="totals" id="totals"></div>
+
+<footer>
+  <h2>How these were checked</h2>
+  <p>
+    Every deal here was found and read by an agent on the day shown against it: the price came from the
+    store's own page, or from a deals source that names the store and shows both prices. The
+    <em>usual price</em> is the price the same page showed before the sale. The
+    <em>signal</em> is what the source itself said: a price the store calls its lowest in a month is a
+    true low; a deep cut off a high list price is a strong price; anything else is a routine sale, and
+    is marked as one.
+  </p>
+  <p id="foot"></p>
+</footer>
+</body>
+</html>

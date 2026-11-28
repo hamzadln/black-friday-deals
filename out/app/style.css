@@ -1,0 +1,305 @@
+/* MARKDOWN — a Black Friday deal finder.
+   One idea: a deal sheet. Paper, ink, one red for the price that came down and one teal for
+   the price that is a new low. Everything else is a hairline rule. */
+
+:root {
+  /* paper and ink */
+  --paper: #f6f3ec;
+  --paper-2: #fffdf8;
+  --ink: #1b1917;
+  --ink-2: #4a443c;
+  --ink-3: #8a8177;
+  --rule: #ddd6c8;
+  --rule-soft: #ebe5d8;
+
+  /* the two meanings, and nothing else */
+  --cut: #b3261e;
+  --cut-soft: #f7e3e1;
+  --low: #12635c;
+  --low-soft: #ddefeb;
+  --flat: #8a8177;
+  --flat-soft: #efeae0;
+
+  --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --sans: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Roboto Mono", Menlo, Consolas, monospace;
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+body { padding: 0 var(--s5) var(--s7); }
+
+a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { color: var(--cut); }
+
+/* ---------- the masthead ---------- */
+
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s4);
+  padding: var(--s5) 0 var(--s4);
+  border-bottom: 3px double var(--ink);
+}
+
+.wordmark {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 46px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+}
+
+.wordmark .dot { color: var(--cut); }
+
+.tagline {
+  margin: var(--s2) 0 0;
+  font-family: var(--serif);
+  font-size: 15px;
+  font-style: italic;
+  color: var(--ink-2);
+  max-width: 46ch;
+}
+
+.season {
+  text-align: right;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-3);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.season b { display: block; color: var(--ink); font-size: 13px; letter-spacing: 0.02em; text-transform: none; }
+
+/* ---------- the signal legend ---------- */
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s5);
+  margin: var(--s4) 0 0;
+  padding: var(--s3) 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.legend .key { display: flex; align-items: baseline; gap: var(--s2); }
+.legend .key b { font-weight: 600; }
+
+/* ---------- the controls ---------- */
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s3) var(--s2);
+  padding: var(--s4) 0 var(--s3);
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  z-index: 3;
+  border-bottom: 1px solid var(--rule);
+}
+
+.field { display: flex; align-items: center; gap: var(--s2); }
+
+.field label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-3);
+  font-weight: 700;
+}
+
+input[type="search"], select {
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--ink);
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: 6px 9px;
+}
+
+input[type="search"] { width: 176px; }
+input[type="search"]:focus, select:focus { outline: 2px solid var(--cut); outline-offset: -1px; }
+
+input[type="range"] { accent-color: var(--cut); width: 104px; }
+
+.count {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.count b { color: var(--ink); }
+
+/* ---------- the sheet ---------- */
+
+.sheet { margin-top: var(--s2); }
+
+.deal {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 128px 96px 118px;
+  gap: var(--s3);
+  align-items: baseline;
+  padding: var(--s3) var(--s2);
+  border-bottom: 1px solid var(--rule-soft);
+  cursor: pointer;
+}
+
+.deal:hover { background: var(--paper-2); }
+.deal.is-open { background: var(--paper-2); }
+.deal.is-open .title { color: var(--cut); }
+
+.deal .idx { font-family: var(--mono); font-size: 11px; color: var(--ink-3); }
+
+.deal .title { font-family: var(--serif); font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+
+.deal .meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s3);
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
+.deal .meta .store { color: var(--ink-2); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; font-size: 10.5px; }
+
+.deal .price { text-align: right; font-family: var(--mono); font-size: 17px; font-weight: 600; }
+.deal .price .was { display: block; font-size: 11px; color: var(--ink-3); text-decoration: line-through; font-weight: 400; }
+
+.deal .cut {
+  text-align: right;
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--cut);
+}
+
+.deal .signal { text-align: right; }
+
+.badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 2px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.badge.low { background: var(--low-soft); color: var(--low); }
+.badge.strong { background: var(--cut-soft); color: var(--cut); }
+.badge.routine { background: var(--flat-soft); color: var(--flat); }
+
+/* the evidence, opened */
+
+.evidence {
+  grid-column: 2 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 250px;
+  gap: var(--s4);
+  margin-top: var(--s3);
+  padding: var(--s3) var(--s4);
+  background: var(--paper-2);
+  border-left: 3px solid var(--cut);
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.evidence p { margin: 0 0 var(--s2); }
+.evidence .sources { font-size: 11.5px; color: var(--ink-3); font-family: var(--mono); }
+.evidence .sources div { margin-bottom: 3px; }
+.evidence .sources b { color: var(--ink-2); font-family: var(--sans); letter-spacing: 0.04em; text-transform: uppercase; font-size: 10px; }
+
+/* ---------- the totals ---------- */
+
+.totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s5);
+  margin: var(--s5) 0 0;
+  padding: var(--s4) 0;
+  border-top: 3px double var(--ink);
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.totals div b { display: block; font-family: var(--mono); font-size: 20px; color: var(--ink); font-weight: 600; }
+
+/* ---------- the footer ---------- */
+
+footer {
+  margin-top: var(--s6);
+  padding-top: var(--s4);
+  border-top: 1px solid var(--rule);
+  font-size: 12px;
+  color: var(--ink-3);
+  max-width: 78ch;
+}
+
+footer h2 { font-family: var(--serif); font-size: 15px; color: var(--ink); margin: 0 0 var(--s2); }
+
+.empty { padding: var(--s6) 0; text-align: center; color: var(--ink-3); font-family: var(--serif); font-style: italic; }
+
+/* ---------- a phone ---------- */
+
+@media (max-width: 720px) {
+  body { padding: 0 var(--s4) var(--s6); }
+  .wordmark { font-size: 34px; }
+  .season { text-align: left; }
+  .masthead { align-items: flex-start; padding-top: var(--s4); }
+  .controls { padding: var(--s3) 0 var(--s2); }
+  .count { margin-left: 0; width: 100%; }
+  input[type="search"] { width: 100%; }
+  .field { width: 100%; justify-content: space-between; }
+
+  .controls { gap: var(--s2); }
+  .field { width: calc(50% - 4px); flex-direction: column; align-items: stretch; gap: 2px; }
+  .field:first-child { width: 100%; }
+  .field label { font-size: 9px; }
+  select { width: 100%; }
+  input[type="range"] { width: 100%; }
+  .legend { gap: var(--s1) var(--s3); font-size: 11px; }
+
+  .deal {
+    grid-template-columns: 26px minmax(0, 1fr) auto;
+    grid-template-areas: 'idx title title' 'idx price cut' 'idx signal signal';
+    row-gap: var(--s2);
+    padding: var(--s3) 0;
+  }
+  .deal .idx { grid-area: idx; }
+  .deal .title { grid-area: title; font-size: 15px; }
+  .deal .price { grid-area: price; text-align: left; font-size: 16px; }
+  .deal .cut { grid-area: cut; }
+  .deal .signal { grid-area: signal; text-align: left; }
+  .evidence { grid-column: 1 / -1; grid-template-columns: 1fr; padding: var(--s3); }
+}

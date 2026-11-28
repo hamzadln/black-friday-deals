@@ -110,7 +110,12 @@ function renderSheet() {
     const middle = el('div');
     middle.appendChild(el('div', 'title', deal.title));
     const meta = el('div', 'meta');
-    meta.appendChild(el('span', 'store', deal.store));
+    // The store name is the link: a shopper clicks the shop, not the words.
+    const storeLink = el('a', 'store', deal.store);
+    storeLink.href = deal.url;
+    storeLink.target = '_blank';
+    storeLink.rel = 'noopener';
+    meta.appendChild(storeLink);
     meta.appendChild(el('span', null, deal.category));
     meta.appendChild(el('span', null, 'checked ' + stamp(deal.checked)));
     middle.appendChild(meta);
